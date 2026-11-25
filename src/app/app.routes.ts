@@ -24,6 +24,7 @@ export const routes: Routes = [
     children: [
       { path: 'account', component: Account },
       { path: 'connections', component: Connections},
+      { path: 'feed', component: Feed},
       { path: 'workouts', component: WorkoutList },
       { path: 'tracker/:workoutId', component: WorkoutTracker },
       { path: 'programs', component: ProgramList },
