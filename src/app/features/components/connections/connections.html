@@ -1,0 +1,44 @@
+<div class="main-container">
+  <app-page-title title="Connections"></app-page-title>
+  <app-error [errorMessages]="errors"></app-error>
+
+  <app-section-header header="Follow New User"></app-section-header>
+  <form
+    (ngSubmit)="followUser()"
+    #followUserForm="ngForm"
+    class="inline-form"
+  >
+    <app-input
+      label="Username"
+      name="username"
+      type="text"
+      size="large"
+      [required]="true"
+      [(value)]="this.usernameToFollow"
+      placeholder="e.g.EdmundColdGravy256, JohnCenaNuffCalories12354"
+    ></app-input>
+
+    <div class="btn-row-rev">
+      <button
+        type="submit"
+        [disabled]="!followUserForm.valid"
+        class="btn-submit"
+      >
+        Follow
+      </button>
+    </div>
+  </form>
+
+  <app-table
+    [name]="'Following'"
+    [columns]="tableColumns"
+    [data]="user.following"
+    [emptyMessage]="'No gym bros followed yet!'"
+    [includeCustomButton]="true"
+    [customButtonLabel]="'Unfollow'"
+    [customButtonIcon]="'person_remove'"
+    [customButtonHelp]="'Unfollows the user in this row'"
+    (rowItem)="unfollowUser($event._id)"
+  >
+  </app-table>
+</div>

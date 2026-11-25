@@ -6,5 +6,6 @@ export interface User {
   name?: string;
   createdAt: Date;
   updatedAt: Date;
-  token?: string; 
+  token?: string;
+  following?: User[]
 }

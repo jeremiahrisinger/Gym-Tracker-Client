@@ -9,6 +9,8 @@ import { authGuard } from './core/guards/auth-guard';
 import { WorkoutList } from './features/components/workout-list/workout-list';
 import { EditProgram } from './features/components/edit-program/edit-program';
 import { EditDay } from './features/components/edit-day/edit-day';
+import { Connections } from './features/components/connections/connections';
+import { Feed } from './features/components/feed/feed';
 
 export const routes: Routes = [
   // Public Routes
@@ -21,6 +23,7 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [
       { path: 'account', component: Account },
+      { path: 'connections', component: Connections},
       { path: 'workouts', component: WorkoutList },
       { path: 'tracker/:workoutId', component: WorkoutTracker },
       { path: 'programs', component: ProgramList },

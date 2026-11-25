@@ -26,4 +26,12 @@ export class UserService {
   deleteUser(deletedUser: User): Observable<ApiResponse<User>> {
     return this.http.delete<ApiResponse<User>>(`${this.apiUrl}/${deletedUser._id}`);
   }
+
+  followUserByUsername(user: User, usernameToBeFollowed: string): Observable<ApiResponse<User>> {
+    return this.http.patch<ApiResponse<User>>(`${this.apiUrl}/${user._id}/follow`,  { usernameToBeFollowed });
+  }
+
+  unfollowUserById(user: User, unfollowedUserId: string): Observable<ApiResponse<User>> {
+    return this.http.patch<ApiResponse<User>>(`${this.apiUrl}/${user._id}/unfollow`,  { unfollowedUserId });
+  }
 }
