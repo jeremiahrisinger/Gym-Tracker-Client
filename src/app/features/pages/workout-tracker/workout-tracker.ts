@@ -372,7 +372,7 @@ export class WorkoutTracker implements OnInit {
   }
 
   postWorkout() {
-    this.newPost.workout = this.workout;
+    this.newPost.workoutId = this.workout._id;
     this.postService.createPost(this.newPost).subscribe({
       next: (response: ApiResponse<Post>) => {
         this.posted = true
