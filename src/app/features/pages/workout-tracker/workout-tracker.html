@@ -92,20 +92,26 @@
           label="Reps"
           name="reps"
           type="number"
+          size="small"
           [required]="true"
           [(value)]="newMetric.reps"
           helpText="The number of whole reps completed in this set."
+          [increments]="[1, 5]"
         ></app-input>
-
+      </div>
+      <div class="input-row">
         <app-input
           label="Weight (lbs)"
           name="weight"
           type="number"
+          size="small"
           [required]="true"
           [(value)]="newMetric.weight"
           helpText="The amount in pounds lifted in each rep of this set."
+          [increments]="[5, 10, 25, 35, 45]"
         ></app-input>
-
+      </div>
+      <div class="input-row">
         <app-input
           size="small"
           label="RPE"
@@ -116,7 +122,16 @@
         ></app-input>
       </div>
       <div class="input-row">
-
+        <app-input
+          size="medium"
+          label="Edit Pause"
+          name="pauseEnabled"
+          type="checkbox"
+          [(value)]="pauseEnabled"
+          helpText="Allows you to edit the pause times for this exercise."
+        ></app-input>
+        
+        @if(pauseEnabled()){
         <app-input
           size="small"
           label="Pause Top"
@@ -143,8 +158,21 @@
           [(value)]="newMetric.pauseBottom"
           helpText="Pause Bottom is the number of seconds you staticly hold the exercise at the bottom of the rep."
         ></app-input>
+        }
       </div>
+
+
       <div class="input-row">
+        <app-input
+          size="medium"
+          label="Edit Tempo"
+          name="tempoEnabled"
+          type="checkbox"
+          [(value)]="tempoEnabled"
+          helpText="Allows you to edit the tempo for this exercise."
+        ></app-input>
+        @if(tempoEnabled()){
+
         <app-input
           size="small"
           label="Ecentric Tempo"
@@ -163,8 +191,8 @@
           [(value)]="newMetric.concentricTempo"
           helpText="Concentric Tempo is the number of seconds spent lifting or pushing a weight as a muscle shortens."
         ></app-input>
+        }
       </div>
-
       <div class="btn-row right">
         @if(!editMode){
         <button

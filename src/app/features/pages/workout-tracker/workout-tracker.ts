@@ -83,6 +83,8 @@ export class WorkoutTracker implements OnInit {
   workoutId = input.required<string>();
   errors: string[] = [];
   editMode = false;
+  pauseEnabled = signal<boolean>(false);
+  tempoEnabled = signal<boolean>(false);
 
   newExercise: Exercise = {
     name: '',
