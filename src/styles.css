@@ -135,7 +135,6 @@ body {
     display: flex;
     gap: 1rem;
     align-items: center;
-    padding: 1.5rem 0;
     border-radius: 0px;
     flex-wrap: wrap;
     flex-direction: row;
@@ -148,6 +147,7 @@ body {
     flex-direction: column;
     flex: 2;
     min-width: 250px;
+    justify-content: center;
 }
 
 .form-group-inline {
@@ -180,6 +180,12 @@ body {
     flex: 3;
     min-width: 450px;
     max-width: 640px;
+}
+
+.form-group.tiny {
+    flex: 1;
+    min-width: 30px;
+    max-width: 80px;
 }
 
 .form-group.small {
@@ -247,7 +253,12 @@ body {
     flex-direction: row;
     justify-content: space-between;
     gap: 1rem;
-    padding-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.btn-cluster {
+    padding: 0.25rem 0;
+    gap: 0.25rem;
 }
 
 .item-row {
@@ -255,6 +266,8 @@ body {
     flex-direction: row;
     justify-content: space-between;
     padding-bottom: 1rem;
+    gap: 1rem;
+    flex-wrap: wrap;
 }
 
 .item-row.left {
@@ -368,6 +381,10 @@ body {
     height: 41px;
 }
 
+.btn-narrow {
+    padding: 10px 10px;
+    width: 50px;
+}
 
 
 .btn-clear:hover {
