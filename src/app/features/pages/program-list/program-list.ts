@@ -13,6 +13,8 @@ import { Error } from '../../../common/error/error';
 import { PageTitle } from '../../../common/components/page-title/page-title';
 import { SectionHeader } from '../../../common/components/section-header/section-header';
 import { Input } from '../../../common/components/input/input';
+import { PostService } from '../../services/post-service';
+import { Post } from '../../models/post';
 
 @Component({
   imports: [Table, FormsModule, RouterLink, Error, PageTitle, SectionHeader, Input],
@@ -24,6 +26,7 @@ import { Input } from '../../../common/components/input/input';
 export class ProgramList implements OnInit {
   private programService = inject(ProgramService);
   private workoutService = inject(WorkoutService);
+  private postService = inject(PostService);
   private changeDetectorRef = inject(ChangeDetectorRef);
   private datePipe = inject(DatePipe);
   private router = inject(Router);
@@ -139,5 +142,19 @@ export class ProgramList implements OnInit {
         this.changeDetectorRef.detectChanges();
       }
     })
+  }
+
+  postProgram(program: Program): void {
+    this.postService.createPost({ programId: program._id, likes: [] }).subscribe({
+      next: (response: ApiResponse<Post>) => {
+        console.log('Program posted successfully:', response.data);
+      },
+      error: (err) => {
+        console.error('Could not post program to Express server:', err);
+        this.errors = [err.error.message];
+        this.changeDetectorRef.detectChanges();
+      }
+
+    });
   }
 }

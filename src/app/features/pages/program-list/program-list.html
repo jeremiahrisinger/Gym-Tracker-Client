@@ -17,10 +17,10 @@
       [required]="true"
       [(value)]="newProgram.name"
       helpText="The name of the new program."
-        placeholder="e.g., Amazing Workout Program!"
+      placeholder="e.g., Amazing Workout Program!"
     ></app-input>
 
-    <div class="btn-row-rev">
+    <div class="btn-row right">
       <button
         type="submit"
         [disabled]="!setForm.valid"
@@ -45,8 +45,17 @@
     [customButtonIcon]="'start'"
     (rowItem)="startWorkout(p._id!, $event)"
   ></app-table>
-  <div class="btn-row-rev">
+  <div class="btn-row right">
     <button
+      type="button"
+      class="btn-modify"
+      (click)="postProgram(p)"
+    >
+      Post Program
+    </button>
+    
+    <button
+      type="button"
       class="btn-modify"
       [routerLink]="['/edit-program', p._id]"
     >

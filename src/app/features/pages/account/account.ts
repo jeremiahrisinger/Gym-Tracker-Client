@@ -22,7 +22,7 @@ export class Account implements OnInit {
   user: any = {
     username: 'Loading...',
     email: 'Loading...',
-    name: 'Loading...'
+    name: 'Loading...',
   };
   confirmPassword: string = '';
   errors: string[] = [];

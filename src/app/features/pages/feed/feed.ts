@@ -1,33 +1,29 @@
 import { ChangeDetectorRef, Component, inject, OnInit, signal } from '@angular/core';
-import { Error } from '../../../common/error/error';
-import { PageTitle } from '../../../common/components/page-title/page-title';
 import { Router } from '@angular/router';
-import { WorkoutService } from '../../services/workout-service';
 import { ApiResponse } from '../../../core/models/api-response';
-import { Workout } from '../../models/workout';
-import { getExercisesAsString } from '../../utils/utils';
 import { TableColumn } from '../../../common/models/table-column';
-import { Table } from '../../../common/components/table/table';
 import { SectionHeader } from '../../../common/components/section-header/section-header';
-import { Exercise } from '../../models/exercise';
-import { Tabs } from '../../../common/components/tabs/tabs';
-import { TabItem } from '../../../common/models/tab-item';
-import { FeedItem } from '../../models/feedItem';
+import { Post } from '../../models/post';
 import { MatIcon } from '@angular/material/icon';
+import { WorkoutDisplay } from '../../components/workout-display/workout-display';
+import { PostService } from '../../services/post-service';
+import { AuthService } from '../../auth/services/auth-service';
+import { ProgramDisplay } from '../../components/program-display/program-display';
 
 
 @Component({
-  imports: [SectionHeader, Table, Tabs, MatIcon],
+  imports: [SectionHeader, MatIcon, WorkoutDisplay, ProgramDisplay],
   selector: 'app-feed',
   styleUrl: './feed.css',
   templateUrl: './feed.html',
 })
 export class Feed implements OnInit {
-  private workoutService = inject(WorkoutService);
+  private postService = inject(PostService);
+  private authService = inject(AuthService);
   private changeDetectorRef = inject(ChangeDetectorRef);
   private router = inject(Router);
   errors: string[] = [];
-  feed: FeedItem[] = [];
+  feed: Post[] = [];
 
 
   tableColumns: TableColumn[] = [
@@ -63,51 +59,18 @@ export class Feed implements OnInit {
     },
   ];
 
-  tabItems(workout: Workout): TabItem[] {
-    return workout.exercises.map((ex) => {
-      return ({
-        id: ex._id || 0,
-        label: ex.name
-      })
-    })
-  }
-
-  activeTab(workout: Workout): TabItem {
-    return this.tabItems(workout)[0];
-  }
-
-  setActiveTab(feedItem: FeedItem, activeTab: TabItem) {
-    console.log(activeTab)
-    console.log(feedItem)
-    feedItem.activeTab = feedItem.workout.exercises.findIndex(e =>  e._id === activeTab.id )
-    console.log(feedItem.activeTab)
-  }
-
-
-  activeExerciseId(feedItem: FeedItem): number | string | undefined {
-    return feedItem.workout.exercises[feedItem.activeTab || 0]._id;
-  }
-
   ngOnInit(): void {
     this.loadFeed();
   }
 
   loadFeed(): void {
-    this.workoutService.getWorkoutFeed().subscribe({
-      next: (response: ApiResponse<any>) => {
-        this.feed.push(
-          ...(
-            response.data.map((w: any) => (
-              {
-                workout: w as Workout,
-                username: w.userId.username,
-                likes: 0,
-                activeTab: 0
-              }
-            ))
-          )
-        );
-        this.changeDetectorRef.detectChanges();
+    this.postService.getFeed().subscribe({
+      next: (response: ApiResponse<Post[]>) => {
+        if (response.data) {
+          this.feed = response.data;
+          console.log(this.feed)
+          this.changeDetectorRef.detectChanges();
+        }
       },
       error: (err) => {
         this.errors = [err.error.message]
@@ -117,16 +80,40 @@ export class Feed implements OnInit {
     })
   }
 
-  getActiveExercise(workout: Workout): Exercise {
-    const exercise = workout.exercises.find(e => e._id === this.activeTab(workout).id);
-    return exercise || workout.exercises[0];
+  incrementLike(feedItem: Post) {
+    console.log(feedItem)
+    this.postService.likePost(feedItem).subscribe({
+      next: (response: ApiResponse<Post>) => {
+        if (response.data) {
+          feedItem = response.data;
+          console.log(feedItem)
+
+          this.loadFeed();
+          this.changeDetectorRef.detectChanges();
+        }
+      },
+      error: (err) => {
+        this.errors = [err.error.message]
+        this.changeDetectorRef.detectChanges();
+        console.error('Could not load data from Express server:', err);
+      }
+
+    });
   }
 
-  convertExercisesToString(exercises: Exercise[]): string[] {
-    return getExercisesAsString(exercises);
-  }
+  timeAgo(isoDate: Date | null | undefined): string {
+    if(isoDate === undefined || isoDate === null) {
+      return '';
+    }
 
-  incrementLike(feedItem: FeedItem){
-    feedItem.likes++;
+    const seconds = Math.floor((Date.now() - new Date(isoDate).getTime()) / 1000);
+    if (seconds < 60) return 'Just now';
+    const minutes = Math.floor(seconds / 60);
+    if (minutes < 60) return `${minutes}m ago`;
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) return `${hours}h ago`;
+    const days = Math.floor(hours / 24);
+    if (days < 7) return `${days}d ago`;
+    return new Date(isoDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   }
 }

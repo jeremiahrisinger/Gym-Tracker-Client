@@ -1,16 +1,16 @@
 import { Routes } from '@angular/router';
-import { WorkoutTracker } from './features/components/workout-tracker/workout-tracker';
+import { WorkoutTracker } from './features/pages/workout-tracker/workout-tracker';
 import { Login } from './features/auth/components/login/login';
 import { SignUp } from './features/auth/components/sign-up/sign-up';
-import { Account } from './features/components/account/account';
-import { ProgramList } from './features/components/program-list/program-list';
-import { DefaultPage } from './features/components/default-page/default-page';
+import { Account } from './features/pages/account/account';
+import { ProgramList } from './features/pages/program-list/program-list';
+import { DefaultPage } from './features/pages/default-page/default-page';
 import { authGuard } from './core/guards/auth-guard';
-import { WorkoutList } from './features/components/workout-list/workout-list';
-import { EditProgram } from './features/components/edit-program/edit-program';
-import { EditDay } from './features/components/edit-day/edit-day';
-import { Connections } from './features/components/connections/connections';
-import { Feed } from './features/components/feed/feed';
+import { WorkoutList } from './features/pages/workout-list/workout-list';
+import { EditProgram } from './features/pages/edit-program/edit-program';
+import { EditDay } from './features/pages/edit-day/edit-day';
+import { Connections } from './features/pages/connections/connections';
+import { Feed } from './features/pages/feed/feed';
 
 export const routes: Routes = [
   // Public Routes

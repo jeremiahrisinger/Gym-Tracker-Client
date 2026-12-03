@@ -1,0 +1,15 @@
+<app-tabs
+    [tabs]="tabItems()"
+    [activeId]=" activeExerciseId()"
+    (tabChange)="setActiveTab($event)"
+>
+    @if (this.workout().exercises[this.activeIndex]; as current) {
+    <app-table
+        [name]="current.name"
+        [columns]="tableColumns"
+        [data]="current.sets"
+        [emptyMessage]="'No exercise sets in this workout.'"
+    >
+    </app-table>
+    }
+</app-tabs>

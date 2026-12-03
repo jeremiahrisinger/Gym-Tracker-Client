@@ -2,7 +2,7 @@ import { Component, input, model, NgModule } from '@angular/core';
 import { ControlContainer, FormsModule, NgForm } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 
-export type InputType = 'text' | 'number' | 'date' | 'time' | 'email' | 'password';
+export type InputType = 'text' | 'number' | 'date' | 'time' | 'email' | 'password' | 'checkbox';
 export type SizeType = 'small' | 'medium' |'large';
 
 @Component({
