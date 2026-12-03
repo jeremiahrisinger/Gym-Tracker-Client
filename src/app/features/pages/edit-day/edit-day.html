@@ -19,7 +19,7 @@
       placeholder="e.g., Bench Press, Squat, Deadlift Rack Pulls"
     ></app-input>
 
-    <div class="btn-row-rev">
+    <div class="btn-row right">
       <button
         type="submit"
         [disabled]="!setForm.valid"
@@ -147,7 +147,7 @@
           helpText="Concentric Tempo is the number of seconds spent lifting or pushing a weight as a muscle shortens."
         ></app-input>
       </div>
-      <div class="btn-row-rev">
+      <div class="btn-row right">
         @if(!editMode){
         <button
           type="submit"
@@ -171,7 +171,7 @@
 
     </form>
 
-    <div class="btn-row-rev">
+    <div class="btn-row right">
       <button
         type="button"
         (click)="deleteExercise(current)"
@@ -182,7 +182,7 @@
     </div>
     }
   </app-tabs>
-  <div class="btn-row">
+  <div class="btn-row left">
     <button
       type="button"
       class="btn-modify"

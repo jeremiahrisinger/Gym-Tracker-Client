@@ -19,7 +19,7 @@
       placeholder="e.g., Bench Press, Squat, Deadlift Rack Pulls"
     ></app-input>
 
-    <div class="btn-row-rev">
+    <div class="btn-row right">
       <button
         type="submit"
         [disabled]="!setForm.valid"
@@ -39,9 +39,23 @@
     [activeId]="getActiveExercise()._id || workout.exercises[0]._id"
     (tabChange)="activeTab.set($event)"
   >
+
     @if (getActiveExercise(); as current) {
+    <div class="btn-row">
+      <app-section-header [header]="current.name"></app-section-header>
+
+      <button
+        type="button"
+        (click)="deleteExercise(current)"
+        class="btn-clear error"
+        title="Delete this exercise and all its recorded sets"
+      >
+        <mat-icon>delete</mat-icon>
+      </button>
+
+    </div>
     <app-table
-      [name]="current.name"
+      [name]="''"
       [columns]="tableColumns"
       [data]="current.sets"
       [emptyMessage]="'No exercise sets recorded yet.'"
@@ -56,6 +70,8 @@
       (rowItem)="markSetComplete(current, $event)"
     >
     </app-table>
+
+
 
     <br />
 
@@ -129,34 +145,34 @@
         ></app-input>
       </div>
       <div class="input-row">
-      <app-input
-        size="small"
-        label="Ecentric Tempo"
-        name="ecentricTempo"
-        type="number"
-        [(value)]="newMetric.ecentricTempo"
-        helpText="Eccentric Tempo is the number of seconds spent lowering or resisting a weight as a muscle lengthens."
-      ></app-input>
+        <app-input
+          size="small"
+          label="Ecentric Tempo"
+          name="ecentricTempo"
+          type="number"
+          [(value)]="newMetric.ecentricTempo"
+          helpText="Eccentric Tempo is the number of seconds spent lowering or resisting a weight as a muscle lengthens."
+        ></app-input>
 
-      <app-input
-        size="small"
-        label="Concentric Tempo"
-        name="concentricTempo"
-        type="number"
-        size="small"
-        [(value)]="newMetric.concentricTempo"
-        helpText="Concentric Tempo is the number of seconds spent lifting or pushing a weight as a muscle shortens."
-      ></app-input>
+        <app-input
+          size="small"
+          label="Concentric Tempo"
+          name="concentricTempo"
+          type="number"
+          size="small"
+          [(value)]="newMetric.concentricTempo"
+          helpText="Concentric Tempo is the number of seconds spent lifting or pushing a weight as a muscle shortens."
+        ></app-input>
       </div>
 
-      <div class="btn-row-rev">
+      <div class="btn-row right">
         @if(!editMode){
         <button
           type="submit"
           [disabled]="!setForm.valid"
           class="btn-submit"
         >
-          Add Set
+          Save
         </button>
         }
         @else {
@@ -166,22 +182,38 @@
           class="btn-submit"
           (click)="updateSetInExercise(current, newMetric)"
         >
-          Done
+          Update
+        </button>
+        <button
+          type="button"
+          [disabled]="!setForm.valid"
+          class="btn-modify"
+          (click)="postSet(current, newSet)"
+        >
+          Post Set
         </button>
         }
       </div>
 
     </form>
-
-    <div class="btn-row-rev">
-      <button
-        type="button"
-        (click)="deleteExercise(current)"
-        class="btn-red"
-      >
-        Delete Exercise
-      </button>
-    </div>
     }
   </app-tabs>
+  <div class="btn-row right">
+    <button
+      type="button"
+      (click)="back()"
+      class="btn-submit"
+    >
+      Done
+    </button>
+    <button
+      type="button"
+      (click)="postWorkout()"
+      class="btn-modify"
+      [disabled]="posted"
+    >
+      Post Workout
+    </button>
+
+  </div>
 </div>

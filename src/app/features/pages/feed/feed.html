@@ -1,0 +1,59 @@
+@for (f of feed; track $index) {
+<div class="main-container-narrow">
+  @if(f.workout){
+  <div class="item-row">
+    <h2>New Workout - {{f.workout!.name}}</h2>
+    <div class="item-row right">
+      <div style="text-align: right;">
+        <p>{{f.user!.username}}</p>
+        <p>{{timeAgo(f.workout!.createdAt)}}</p>
+      </div>
+    </div>
+  </div>
+  <app-workout-display [workout]="f.workout!"></app-workout-display>
+  }
+  @else if(f.program){
+  <div class="item-row">
+    <h2>New Program - {{f.program!.name}}</h2>
+    <div class="item-row right">
+      <div style="text-align: right;">
+        <p>{{f.user!.username}}</p>
+        <p>{{timeAgo(f.program!.createdAt)}}</p>
+      </div>
+    </div>
+  </div>
+  <app-program-display [program]="f.program!"></app-program-display>
+  }
+  @else if(f.exercise){
+  <div class="item-row">
+    <h2>New Personal Record!</h2>
+    <div class="item-row right">
+      <div style="text-align: right;">
+        <p>{{f.user!.username}}</p>
+        <p>{{timeAgo(f.exercise!.createdAt)}}</p>
+      </div>
+    </div>
+  </div>
+  <div style="justify-self: center;">
+    <h3 style="text-align:left; font-weight: 400; color: var(--muted-text-color);">{{f.exercise!.name?.toUpperCase()}}</h3>
+    <h1>{{f.exercise!.reps}} rep(s) at {{f.exercise!.weight}} lbs!</h1>
+  </div>
+  }
+
+  <div class="btn-row right">
+    <button
+      class="btn-clear"
+      (click)="incrementLike(f)"
+    >
+      <mat-icon
+        title="Like this workout"
+        style="font-size: 18px; margin-bottom:-10px;"
+      >thumb_up</mat-icon>{{f.likes.length}}
+    </button>
+  </div>
+</div>
+} @empty {
+<div class="main-container center">
+  No recent post from your friends!
+</div>
+}

@@ -15,6 +15,9 @@ export class WorkoutService {
   private apiUrl = BASE_URL + '/workouts';
   private loginService = inject(AuthService);
 
+  getWorkoutFeed(): Observable<ApiResponse<Workout[]>>{
+    return this.http.get<ApiResponse<Workout[]>>(`${this.apiUrl}/feed`);
+  }
 
   getWorkouts(): Observable<ApiResponse<Workout[]>> {
     return this.http.get<ApiResponse<Workout[]>>(this.apiUrl);
