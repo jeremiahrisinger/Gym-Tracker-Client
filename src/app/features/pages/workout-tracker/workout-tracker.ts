@@ -47,7 +47,11 @@ export class WorkoutTracker implements OnInit {
       key: 'target',
       label: 'Target',
       help: 'The reps, weight, pause, and tempo in the programmed set.',
-      transform: (value) => { if (value) { return `${value.reps} @ ${value.weight}lbs RPE: ${value.rpe} Pause: ${value.pauseTop} | ${value.pauseMiddle} | ${value.pauseBottom} Tempo: ${value.ecentricTempo} | ${value.concentricTempo}` } else { return `N/A` } }
+      transform: (value) => { 
+        if (value !== undefined && value !== null) { 
+        return this.formatMetric(value)
+      } else { return `N/A` } 
+      }
     },
     {
       key: 'actual',
@@ -412,5 +416,17 @@ export class WorkoutTracker implements OnInit {
 
 
     this.router.navigate(['/workouts']);
+  }
+
+  formatMetric(metric: Metric): string {
+    let formattedMetric = `${metric.reps} @ ${metric.weight}lbs RPE: ${metric.rpe}`;
+    if (metric.pauseTop||0>0 || metric.pauseMiddle||0>0 || metric.pauseBottom||0>0) {
+      formattedMetric += ` Pause: ${metric.pauseTop} | ${metric.pauseMiddle} | ${metric.pauseBottom}`;
+    }
+    if (metric.ecentricTempo||0>0 || metric.concentricTempo||0>0) {
+      formattedMetric += ` Tempo: ${metric.ecentricTempo} | ${metric.concentricTempo}`;
+    }
+
+    return formattedMetric;
   }
 }
