@@ -6,7 +6,7 @@
 
   <form
     (ngSubmit)="onLogin()"
-    #signUpForm="ngForm"
+    #loginForm="ngForm"
     class="form"
   >
     <app-input
@@ -32,19 +32,19 @@
 
     <div class="btn-row right">
       <button
-        type="submit"
-        [disabled]="!signUpForm.valid"
-        class="btn-submit"
-      >
-        Log in
-      </button>
-
-      <button
         type="button"
         class="btn-modify"
         [routerLink]="['/signup']"
       >
         Sign Up
+      </button>
+      
+      <button
+        type="submit"
+        [disabled]="!loginForm.valid"
+        class="btn-submit"
+      >
+        Log in
       </button>
     </div>
   </form>
