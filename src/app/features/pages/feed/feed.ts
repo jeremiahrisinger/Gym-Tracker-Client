@@ -81,10 +81,15 @@ export class Feed implements OnInit {
   }
 
   incrementLike(feedItem: Post) {
-    feedItem.exercise = undefined;
-    feedItem.workout = undefined;
-    feedItem.program = undefined;
-    this.postService.likePost(feedItem).subscribe({
+    let temp = { 
+      _id: feedItem._id,
+      exercise: feedItem.exercise,
+      workoutId: feedItem.workoutId,
+      programId: feedItem.programId,
+      likes: feedItem.likes,
+      user: feedItem.user
+     } as Post;
+    this.postService.likePost(temp).subscribe({
       next: (response: ApiResponse<Post>) => {
         if (response.data) {
           feedItem = response.data;
