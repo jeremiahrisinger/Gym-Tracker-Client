@@ -8,3 +8,9 @@ hr.divider {
     background-color: var(--text-color-medium);
     margin: 0.5rem 0;
 }
+
+@media (max-width: 600px) {
+    h2 {
+        font-size: 2rem;
+    }
+}

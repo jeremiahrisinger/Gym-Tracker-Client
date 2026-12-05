@@ -49,13 +49,13 @@
       placeholder="e.g. John Cena"
     ></app-input>
 
-    <div class="btn-row right">
+    <div class="btn-row">
       <button
         type="button"
         class="btn-modify"
         [routerLink]="['/login']"
       >
-        Log In
+        <mat-icon>arrow_back</mat-icon>
       </button>
 
       <button
@@ -63,7 +63,7 @@
         [disabled]="!signUpForm.valid"
         class="btn-submit"
       >
-        Sign Up
+        <mat-icon>person_add</mat-icon>
       </button>
     </div>
   </form>

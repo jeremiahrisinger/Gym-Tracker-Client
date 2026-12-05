@@ -10,9 +10,10 @@ import { TableColumn } from '../../../common/models/table-column';
 import { ApiResponse } from '../../../core/models/api-response';
 import { User } from '../../auth/models/user';
 import { UserService } from '../../services/user-service';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
-  imports: [PageTitle, Error, SectionHeader, Table, Input, FormsModule],
+  imports: [PageTitle, Error, SectionHeader, Table, Input, FormsModule, MatIcon],
   selector: 'app-connections',
   styleUrl: './connections.css',
   templateUrl: './connections.html',

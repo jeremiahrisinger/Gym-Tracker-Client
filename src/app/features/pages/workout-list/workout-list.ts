@@ -11,10 +11,11 @@ import { ApiResponse } from '../../../core/models/api-response';
 import { Input } from '../../../common/components/input/input';
 import { Exercise } from '../../models/exercise';
 import { getExercisesAsString } from '../../utils/utils';
+import { MatIcon } from '@angular/material/icon';
 
 
 @Component({
-  imports: [PageTitle, FormsModule, Error, Table, Input],
+  imports: [PageTitle, FormsModule, Error, Table, Input, MatIcon],
   selector: 'app-workout-list',
   styleUrl: './workout-list.css',
   templateUrl: './workout-list.html',

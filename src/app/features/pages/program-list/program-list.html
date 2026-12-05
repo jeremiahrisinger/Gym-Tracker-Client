@@ -2,8 +2,6 @@
   <app-page-title [title]="'Create New Program'"></app-page-title>
   <app-error [errorMessages]="errors"></app-error>
 
-
-  <app-section-header header="Start New Program"></app-section-header>
   <form
     (ngSubmit)="createNewProgram()"
     #setForm="ngForm"
@@ -21,13 +19,15 @@
     ></app-input>
 
     <div class="btn-row right">
-      <button
-        type="submit"
-        [disabled]="!setForm.valid"
-        class="btn-submit"
-      >
-        Add Day
-      </button>
+      <div class="item-column center">
+        <button
+          type="submit"
+          [disabled]="!setForm.valid"
+          class="btn-submit btn-narrow"
+        >
+          <mat-icon>add</mat-icon>
+        </button>
+      </div>
     </div>
   </form>
 
@@ -45,21 +45,22 @@
     [customButtonIcon]="'start'"
     (rowItem)="startWorkout(p._id!, $event)"
   ></app-table>
+  <br />
   <div class="btn-row right">
     <button
       type="button"
       class="btn-modify"
       (click)="postProgram(p)"
     >
-      Post Program
+      <mat-icon>publish</mat-icon>
     </button>
-    
+
     <button
       type="button"
       class="btn-modify"
       [routerLink]="['/edit-program', p._id]"
     >
-      Edit Program
+      <mat-icon>edit</mat-icon>
     </button>
   </div>
   <br />

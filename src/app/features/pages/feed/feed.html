@@ -1,10 +1,10 @@
 @for (f of feed; track $index) {
 <div class="main-container-narrow">
   @if(f.workout){
-  <div class="item-row">
-    <h2>New Workout - {{f.workout!.name}}</h2>
+  <div class="item-row" style="flex-wrap: nowrap;">
+    <app-section-header header="Workout - {{f.workout!.name}}"></app-section-header>
     <div class="item-row right">
-      <div style="text-align: right;">
+      <div style="text-align: right; text-wrap: nowrap; color: var(--muted-text-color);">
         <p>{{f.user!.username}}</p>
         <p>{{timeAgo(f.workout!.createdAt)}}</p>
       </div>
@@ -13,10 +13,10 @@
   <app-workout-display [workout]="f.workout!"></app-workout-display>
   }
   @else if(f.program){
-  <div class="item-row">
-    <h2>New Program - {{f.program!.name}}</h2>
+  <div class="item-row" style="flex-wrap: nowrap;">
+    <app-section-header header="Program - {{f.program!.name}}"></app-section-header>
     <div class="item-row right">
-      <div style="text-align: right;">
+      <div style="text-align: right; text-wrap: nowrap; color: var(--muted-text-color);">
         <p>{{f.user!.username}}</p>
         <p>{{timeAgo(f.program!.createdAt)}}</p>
       </div>
@@ -25,10 +25,10 @@
   <app-program-display [program]="f.program!"></app-program-display>
   }
   @else if(f.exercise){
-  <div class="item-row">
-    <h2>New Personal Record!</h2>
+  <div class="item-row" style="flex-wrap: nowrap;">
+    <app-section-header header="Personal Record!"></app-section-header>
     <div class="item-row right">
-      <div style="text-align: right;">
+      <div style="text-align: right; text-wrap: nowrap; color: var(--muted-text-color);">
         <p>{{f.user!.username}}</p>
         <p>{{timeAgo(f.exercise!.createdAt)}}</p>
       </div>
@@ -39,16 +39,16 @@
     <h1>{{f.exercise!.reps}} rep(s) at {{f.exercise!.weight}} lbs!</h1>
   </div>
   }
-
+  <br />
   <div class="btn-row right">
     <button
-      class="btn-clear"
+      class="btn-clear submit"
       (click)="incrementLike(f)"
     >
       <mat-icon
         title="Like this workout"
-        style="font-size: 18px; margin-bottom:-10px;"
-      >thumb_up</mat-icon>{{f.likes.length}}
+      >thumb_up</mat-icon>
+       {{f.likes.length}}
     </button>
   </div>
 </div>

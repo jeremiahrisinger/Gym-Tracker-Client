@@ -6,9 +6,10 @@ import { Error } from '../../../../common/error/error';
 import { ApiResponse } from '../../../../core/models/api-response';
 import { User } from '../../models/user';
 import { Input } from '../../../../common/components/input/input';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
-  imports: [FormsModule, RouterLink, Error, Input],
+  imports: [FormsModule, RouterLink, Error, Input, MatIcon],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',

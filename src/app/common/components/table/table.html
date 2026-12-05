@@ -11,7 +11,7 @@
           @if(col.help){
           <mat-icon
             title="{{col.help}}"
-            style="font-size: 18px; margin-bottom:-10px;"
+            style="font-size: 18px !important; height: 18px !important; width: 18px !important;"
           >help_outline</mat-icon>
           }
         </th>
@@ -21,7 +21,7 @@
           Edit
           <mat-icon
             title="Allows you to edit this row in the table."
-            style="font-size: 18px; margin-bottom:-10px;"
+            style="font-size: 18px !important; height: 18px !important; width: 18px !important;"
           >help_outline
           </mat-icon>
         </th>
@@ -31,7 +31,7 @@
           Delete
           <mat-icon
             title="Permanently Deletes this row in the table."
-            style="font-size: 18px; margin-bottom:-10px;"
+            style="font-size: 18px !important; height: 18px !important; width: 18px !important;"
           >help_outline
           </mat-icon>
         </th>
@@ -42,7 +42,7 @@
           @if(this.customButtonHelp()){
           <mat-icon
             title="{{customButtonHelp()}}"
-            style="font-size: 18px; margin-bottom:-10px;"
+            style="font-size: 18px !important; height: 18px !important; width: 18px !important;"
           >help_outline
           </mat-icon>
           }
@@ -52,7 +52,7 @@
     </thead>
     <tbody>
       @for (row of data(); track $index) {
-      <tr>
+      <tr [class.completed-row]="row.completed">
         @for (col of columns(); track $index) {
         <!-- Uses index-signature access to read values dynamically -->
         @if (col.transform) {
@@ -60,9 +60,9 @@
           @if(col.useMatIcon){
           <mat-icon>{{ col.transform(row[col.key]) }}</mat-icon>
           } @else if (col.asList) {
-            @for (i of col.transform(row[col.key]); track $index) {
-            <p>{{i}}</p>
-            }
+          @for (i of col.transform(row[col.key]); track $index) {
+          <p>{{i}}</p>
+          }
           } @else {
           {{ col.transform(row[col.key]) }}
           }
@@ -89,7 +89,7 @@
         <td class="button">
           <button
             (click)="editRow.emit(row)"
-            class="btn-clear"
+            class="btn-clear btn-narrow modify"
             title="Edit Row"
           >
             <mat-icon>edit</mat-icon>
@@ -100,7 +100,7 @@
         <td class="button">
           <button
             (click)="deleteRow.emit(row)"
-            class="btn-clear"
+            class="btn-clear btn-narrow error"
             title="Delete Row"
           >
             <mat-icon>delete</mat-icon>
@@ -111,7 +111,7 @@
         <td class="button">
           <button
             (click)="rowItem.emit(row)"
-            class="btn-clear"
+            class="btn-clear btn-narrow submit"
             title="{{ customButtonLabel() }}"
           >
             @if(customButtonIcon()) {

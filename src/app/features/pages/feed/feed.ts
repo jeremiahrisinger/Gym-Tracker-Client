@@ -12,7 +12,7 @@ import { ProgramDisplay } from '../../components/program-display/program-display
 
 
 @Component({
-  imports: [ MatIcon, WorkoutDisplay, ProgramDisplay],
+  imports: [MatIcon, WorkoutDisplay, ProgramDisplay, SectionHeader],
   selector: 'app-feed',
   styleUrl: './feed.css',
   templateUrl: './feed.html',

@@ -2,31 +2,33 @@
   <app-page-title [title]="'Start New Workout'"></app-page-title>
   <app-error [errorMessages]="errors"></app-error>
 
-   <form
+  <form
     (ngSubmit)="startWorkout()"
     #setForm="ngForm"
     class="inline-form"
   >
-      <app-input
-        label="Workout Name"
-        name="WorkoutName"
-        type="text"
-        size="large"
-        [required]="true"
-        [(value)]="newWorkout.name"
-        helpText="The name of the new workout to be started."
-        placeholder="e.g., Chest and Triceps, Week 4: Back Day"
-      ></app-input>
-      
+    <app-input
+      label="Workout Name"
+      name="WorkoutName"
+      type="text"
+      size="large"
+      [required]="true"
+      [(value)]="newWorkout.name"
+      helpText="The name of the new workout to be started."
+      placeholder="e.g., Chest and Triceps, Week 4: Back Day"
+    ></app-input>
+
 
     <div class="btn-row right">
-      <button
-        type="submit"
-        [disabled]="!setForm.valid"
-        class="btn-submit"
-      >
-        Start New Workout
-      </button>
+      <div class="item-column center">
+        <button
+          type="submit"
+          [disabled]="!setForm.valid"
+          class="btn-submit btn-narrow"
+        >
+          <mat-icon>start</mat-icon>
+        </button>
+      </div>
     </div>
   </form>
 

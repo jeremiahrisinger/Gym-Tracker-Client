@@ -19,13 +19,15 @@
     ></app-input>
 
     <div class="btn-row right">
+      <div class="item-column center">
       <button
         type="submit"
         [disabled]="!followUserForm.valid"
-        class="btn-submit"
+        class="btn-submit btn-narrow"
       >
-        Follow
+        <mat-icon>person_add</mat-icon>
       </button>
+      </div>
     </div>
   </form>
 

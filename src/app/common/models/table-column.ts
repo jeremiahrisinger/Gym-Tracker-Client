@@ -7,5 +7,6 @@ export interface TableColumn {
   sortable?: boolean;
   filterable?: boolean;
   width?: string;
+  color?: string;
   transform?: (value: any) => string | string[];
 }

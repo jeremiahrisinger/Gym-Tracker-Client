@@ -39,9 +39,9 @@ export class WorkoutTracker implements OnInit {
     {
       key: 'completed',
       label: 'Status',
-      help: 'A circle with an X means the set is incomplete, a cirlce with a checkmark mean the set is complete.',
+      help: 'A circle with an X means the set is incomplete, a circle with a checkmark means the set is complete.',
       useMatIcon: true,
-      transform: (value) => value ? 'check_circle' : 'cancel '
+      transform: (value) => value ? 'check' : ''
     },
     {
       key: 'target',
@@ -192,7 +192,6 @@ export class WorkoutTracker implements OnInit {
       next: (response: ApiResponse<Workout>) => {
         if (response.data) {
           this.workout = response.data;
-
           this.resetActiveExercise(0);
           this.changeDetectorRef.detectChanges();
         }
@@ -419,7 +418,12 @@ export class WorkoutTracker implements OnInit {
   }
 
   formatMetric(metric: Metric): string {
-    let formattedMetric = `${metric.reps} @ ${metric.weight}lbs RPE: ${metric.rpe}`;
+    let formattedMetric = `${metric.reps}`;
+    if (metric.weight||0>0) {
+      formattedMetric += ` @ ${metric.weight}lbs`;
+    } else {
+      formattedMetric += ` reps`;
+    }
     if (metric.pauseTop||0>0 || metric.pauseMiddle||0>0 || metric.pauseBottom||0>0) {
       formattedMetric += ` Pause: ${metric.pauseTop} | ${metric.pauseMiddle} | ${metric.pauseBottom}`;
     }

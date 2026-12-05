@@ -11,13 +11,22 @@ body {
     color: var(--text-color);
 }
 
+mat-icon {
+    font-size: 24px;
+    margin-bottom: -5px;
+}
+
 :root {
 
     --background-color: #121212;
     --surface-color: #1E1E1E;
     --surface-color-light: #303030;
+    --electric-green: rgba(0, 255, 0, 0.1);
+    --electric-green2: rgba(0, 255, 0, 0.2);
     --electric-blue: #3B82F6;
-    --amber-dark: #B45309;
+    --amber-very-dark: #78350F;
+    --amber-dark: #92400E;
+    --amber-medium-dark: #B45309;
     --amber: #F59E0B;
     --amber-light: #FBBF24;
     --text-color: #FFFFFF;
@@ -142,111 +151,6 @@ body {
 }
 
 
-.form-group {
-    display: flex;
-    flex-direction: column;
-    flex: 2;
-    min-width: 250px;
-    justify-content: center;
-}
-
-.form-group-inline {
-    display: flex;
-    flex-direction: row;
-    flex: 2;
-    min-width: 250px;
-    gap: 20px;
-}
-
-.form-group-inline.small {
-    flex: 1;
-    min-width: 60px;
-    max-width: 140px;
-}
-
-.form-group-inline.medium {
-    flex: 1;
-    min-width: 140px;
-    max-width: 300px;
-}
-
-.form-group-inline.large {
-    flex: 3;
-    min-width: 300px;
-    max-width: 640px;
-}
-
-.form-group-inline.x-large {
-    flex: 3;
-    min-width: 450px;
-    max-width: 640px;
-}
-
-.form-group.tiny {
-    flex: 1;
-    min-width: 30px;
-    max-width: 80px;
-}
-
-.form-group.small {
-    flex: 1;
-    min-width: 60px;
-    max-width: 140px;
-}
-
-.form-group.medium {
-    flex: 1;
-    min-width: 140px;
-    max-width: 300px;
-}
-
-.form-group.large {
-    flex: 3;
-    min-width: 300px;
-    max-width: 640px;
-}
-
-.form-group.x-large {
-    flex: 3;
-    min-width: 450px;
-    max-width: 640px;
-}
-
-.form-group label {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text-color);
-    margin-bottom: 0.5rem;
-}
-
-.form-group-inline label {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text-color);
-    margin-bottom: 0.5rem;
-}
-
-.form-group input {
-    padding: 10px;
-    border: 1px solid var(--muted-text-color);
-    background-color: black;
-    border-radius: 4px;
-    font-size: 1rem;
-    color: var(--text-color);
-}
-
-.form-group-inline input[type="checkbox"] {
-  accent-color: var(--amber);
-  width: 24px;
-  height: 24px;
-  cursor: pointer;
-}
-
-.form-group input:focus {
-    border-color: var(--amber);
-    outline: none;
-}
-
 .btn-row {
     width: 100%;
     display: flex;
@@ -267,7 +171,6 @@ body {
     justify-content: space-between;
     padding-bottom: 1rem;
     gap: 1rem;
-    flex-wrap: wrap;
 }
 
 .item-row.left {
@@ -286,6 +189,7 @@ body {
     gap: 1rem;
     padding-top: 2rem;
 }
+
 .item-column.right {
     width: 100%;
     display: flex;
@@ -298,6 +202,7 @@ body {
 .btn-row.left {
     justify-content: left;
 }
+
 .btn-row.right {
     justify-content: right;
 }
@@ -313,11 +218,11 @@ body {
     font-weight: 600;
     cursor: pointer;
     font-size: 1rem;
-    height: 41px;
+    height: 50px;
 }
 
 .btn-submit:hover {
-    background-color: var(--amber);
+    background-color: var(--amber-medium-dark);
 }
 
 .btn-submit:disabled {
@@ -336,7 +241,7 @@ body {
     font-weight: 600;
     cursor: pointer;
     font-size: 1rem;
-    height: 41px;
+    height: 50px;
 }
 
 .btn-modify:hover {
@@ -344,7 +249,7 @@ body {
 }
 
 .btn-modify:disabled {
-    background-color: var(--electric-blue);
+    color: grey;
     cursor: not-allowed;
 }
 
@@ -357,7 +262,7 @@ body {
     font-weight: 600;
     cursor: pointer;
     font-size: 1rem;
-    height: 41px;
+    height: 50px;
 }
 
 .btn-red:hover {
@@ -378,12 +283,13 @@ body {
     font-weight: 600;
     cursor: pointer;
     font-size: 1rem;
-    height: 41px;
+    height: 50px;
 }
 
 .btn-narrow {
     padding: 10px 10px;
     width: 50px;
+    height: 50px;
 }
 
 
@@ -391,11 +297,16 @@ body {
     background-color: rgba(0, 0, 0, 0.1);
 }
 
+.btn-clear.modify:hover {
+    background-color: var(--electric-blue);
+}
+
 .btn-clear.error:hover {
     background-color: var(--error-color);
 }
+
 .btn-clear.submit:hover {
-    background-color: var(--amber-color);
+    background-color: var(--amber);
 }
 
 .btn-clear:disabled {
@@ -410,12 +321,21 @@ body {
         gap: 0rem;
         flex-wrap: nowrap;
     }
-    .nav-bar .btn-clear{
+
+    .nav-bar .btn-clear {
         padding: 0px 1vw;
     }
 }
 
 @media screen and (max-width: 600px) {
+
+    .mat-icon {
+        font-size: 32px !important;
+        height: 32px !important;
+        width: 32px !important;
+        font-weight: 400 !important;
+    }
+
     .nav-bar {
         font-size: smaller;
         display: flex;
@@ -424,16 +344,67 @@ body {
         gap: 0rem;
     }
 
+    .item-row {
+        flex-wrap: wrap;
+    }
+
+    .btn-submit {
+        padding: 5px 5px;
+        background-color: var(--amber);
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-weight: 400;
+        font-size: 1.25rem;
+        cursor: pointer;
+        height: 60px;
+        min-width: 60px;
+    }
+
+    .btn-modify {
+        padding: 5px 5px;
+        background-color: var(--electric-blue);
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-weight: 400;
+        cursor: pointer;
+        font-size: 1.25rem;
+        height: 60px;
+        min-width: 60px;
+
+    }
+
+    .btn-red {
+        padding: 5px 5px;
+        background-color: var(--error-color);
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-weight: 600;
+        cursor: pointer;
+        height: 60px;
+        min-width: 60px;
+        font-size: 1.25rem;
+    }
+
     .btn-clear {
-        padding: 1px 5px;
+        padding: 5px 5px;
         background-color: rgba(0, 0, 0, 0.0);
         color: white;
         border: none;
         border-radius: 4px;
         font-weight: 600;
         cursor: pointer;
-        font-size: 1rem;
-        height: 41px;
+        font-size: 1.25rem;
+        height: 50px;
+        min-width: 50px;
+    }
+
+    .btn-narrow {
+        padding: 5px 5px;
+        min-width: 50px;
+        height: 50px;
     }
 
     .btn-clear:hover {
@@ -449,10 +420,25 @@ body {
         display: flex;
         gap: 1rem;
         align-items: left;
-        padding: 0 1rem 2rem 1rem;
+        padding: 0;
         border-radius: 0px;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         flex-direction: row;
         justify-content: space-between;
+    }
+
+    .inline-form .btn-row.right {
+        padding-top: 5px;
+    }
+
+    .form {
+        display: flex;
+        gap: 1rem;
+        align-items: left;
+        padding: 0 0rem;
+        border-radius: 0px;
+        flex-wrap: wrap;
+        flex-direction: column;
+        justify-content: flex-start;
     }
 }

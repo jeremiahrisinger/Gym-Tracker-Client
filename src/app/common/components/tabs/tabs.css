@@ -2,6 +2,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+  margin-bottom: 20px;
 }
 
 /* The horizontal bar holding the tabs */
@@ -10,6 +11,9 @@
   gap: 4px;
   border-bottom: 2px solid var(--surface-color); /* The baseline anchor line */
   padding-left: 4px;
+  max-width: 100%;
+  overflow-x: scroll;
+  overflow-y: hidden;
 }
 
 .tab-content-panel {
@@ -20,6 +24,7 @@
   border-bottom-right-radius: 8px;
   padding: 20px;
 }
+
 
 .tab-btn {
   display: flex;
@@ -50,5 +55,17 @@
     border-bottom: 2px solid var(--surface-color-light); 
     margin-bottom: -2px; 
     font-weight: 600;
+  }
+}
+
+@media (max-width: 600px) {
+  .tab-btn {
+    padding: 8px 12px;
+    font-size: 16px;
+  }
+
+  span.tab-badge {
+    max-width: 0px;
+    font-size: 0px;
   }
 }

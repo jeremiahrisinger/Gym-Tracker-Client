@@ -15,9 +15,10 @@ import { SectionHeader } from '../../../common/components/section-header/section
 import { Input } from '../../../common/components/input/input';
 import { PostService } from '../../services/post-service';
 import { Post } from '../../models/post';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
-  imports: [Table, FormsModule, RouterLink, Error, PageTitle, SectionHeader, Input],
+  imports: [Table, FormsModule, RouterLink, Error, PageTitle, Input, MatIcon],
   providers: [DatePipe],
   selector: 'app-program-list',
   styleUrl: './program-list.css',
