@@ -81,13 +81,13 @@ export class Feed implements OnInit {
   }
 
   incrementLike(feedItem: Post) {
-    console.log(feedItem)
+    feedItem.exercise = undefined;
+    feedItem.workout = undefined;
+    feedItem.program = undefined;
     this.postService.likePost(feedItem).subscribe({
       next: (response: ApiResponse<Post>) => {
         if (response.data) {
           feedItem = response.data;
-          console.log(feedItem)
-
           this.loadFeed();
           this.changeDetectorRef.detectChanges();
         }
